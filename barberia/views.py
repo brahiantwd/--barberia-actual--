@@ -13,6 +13,7 @@ from datetime import datetime, timezone as dt_timezone
 from pymongo.errors import DuplicateKeyError
 from pymongo import ReturnDocument
 from .conexion import db
+from datetime import date, timedelta
 
 def inicio(request):
     return render(request, 'barberia/inicio.html')
@@ -482,32 +483,42 @@ def contactos(request):
 from django.shortcuts import render
 from datetime import date, timedelta
 
+
+from datetime import date, timedelta
+
 def reservas(request):
 
     hoy = date.today()
 
+    # Calcular el inicio y final de la semana
     lunes = hoy - timedelta(days=hoy.weekday())
+    domingo = lunes + timedelta(days=6)
 
-    sabado = lunes + timedelta(days=5)
+    nombres_dias = [
+        ('lunes', 'Lunes'),
+        ('martes', 'Martes'),
+        ('miercoles', 'Miércoles'),
+        ('jueves', 'Jueves'),
+        ('viernes', 'Viernes'),
+        ('sabado', 'Sábado'),
+        ('domingo', 'Domingo')
+    ]
 
-    dia = request.GET.get('dia', 'lunes')
+    dias_semana = []
 
-    dias = {
-        'lunes': 0,
-        'martes': 1,
-        'miercoles': 2,
-        'jueves': 3,
-        'viernes': 4,
-        'sabado': 5
-    }
+    for i, (identificador, nombre) in enumerate(nombres_dias):
 
-    fecha = lunes + timedelta(days=dias.get(dia, 0))
+        fecha = lunes + timedelta(days=i)
 
-    reservas = []
+        dias_semana.append({
+            'id': identificador,
+            'nombre': nombre,
+            'fecha': fecha,
+            'reservas': []
+        })
 
     return render(request, 'barberia/reservas.html', {
-        'reservas': reservas,
+        'dias_semana': dias_semana,
         'lunes': lunes,
-        'sabado': sabado,
-        'dia': dia
+        'domingo': domingo
     })

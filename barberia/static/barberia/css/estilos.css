@@ -811,3 +811,154 @@ p {
 }
 
 
+/* =================================
+   RESERVAS SEMANALES NEXTCODE
+================================= */
+
+.reservas {
+    width: 100%;
+    min-height: 80vh;
+    background: #0b0b0b;
+    color: white;
+    padding: 45px 30px;
+    box-sizing: border-box;
+}
+
+main .reservas .reservas-titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+main .reservas .reservas-titulo h1 {
+    color: #ffcc00;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+main .reservas .reservas-titulo p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+/* BOTONES */
+
+main .reservas .dias {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px auto 30px;
+}
+
+main .reservas .dias .btn-dia {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    padding: 13px 24px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+main .reservas .dias .btn-dia:hover {
+    border-color: #ffcc00;
+    color: #ffcc00;
+}
+
+main .reservas .dias .btn-dia.activo {
+    background: #ffcc00;
+    color: #000;
+    border-color: #ffcc00;
+}
+
+/* CONTENEDOR DE RESERVAS */
+
+main .reservas .contenido-reservas {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    background: #181818;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+main .reservas .lista-dia h2 {
+    color: #ffcc00;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+/* TARJETAS */
+
+main .reservas .reserva-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #252525;
+    border-left: 4px solid #ffcc00;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+main .reservas .reserva-hora {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+main .reservas .reserva-datos {
+    flex: 1;
+}
+
+main .reservas .reserva-datos h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+main .reservas .reserva-datos p {
+    color: #aaa;
+    margin-bottom: 5px;
+}
+
+main .reservas .estado-reserva {
+    color: #64d985;
+}
+
+/* SIN RESERVAS */
+
+main .reservas .sin-reservas {
+    background: #222;
+    border: 1px dashed #555;
+    border-radius: 8px;
+    padding: 45px 15px;
+    text-align: center;
+    color: #aaa;
+}
+
+main .reservas .sin-reservas p {
+    margin: 0;
+    color: #aaa;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    main .reservas {
+        padding: 25px 12px;
+    }
+
+    main .reservas .dias .btn-dia {
+        padding: 10px 13px;
+    }
+
+    main .reservas .reserva-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
