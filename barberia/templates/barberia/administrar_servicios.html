@@ -1,0 +1,162 @@
+{% extends 'barberia/base.html' %}
+
+{% block title %}Administrar Servicios - NextCode{% endblock %}
+
+{% block content %}
+<div
+    style="max-width: 1000px; margin: 40px auto; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff;">
+
+    <h1 style="color: #ffcc00; border-bottom: 2px solid #ffcc00; padding-bottom: 10px; margin-bottom: 30px;">
+        Dinos que servicio quieres reservar
+    </h1>
+
+    <!-- Sección de Mensajes de Django -->
+    {% if messages %}
+    {% for mensaje in messages %}
+    <div
+        style="padding: 12px; margin-bottom: 20px; border-radius: 4px; background-color: #28a745; color: white; font-weight: bold;">
+        {{ mensaje }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <div style="background: #141414; padding: 25px; border-radius: 8px; border: 1px solid #222; margin-bottom: 40px;">
+        <h2 style="margin-top: 0; color: #ffcc00; font-size: 1.5rem; margin-bottom: 20px;">Registrar Nuevo Servicio</h2>
+
+        <form method="POST"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end;">
+            {% csrf_token %}
+
+            <div>
+                <label style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc;">Nombre:</label>
+                <input type="text" name="nombre" required
+                    style="width: 100%; padding: 10px; background: #222; border: 1px solid #333; color: white; border-radius: 4px; box-sizing: border-box;">
+            </div>
+
+            <!-- Lista Desplegable de Servicios -->
+            <div>
+                <label style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc;">Servicio:</label>
+                <select name="descripcion" id="servicioSelect" required
+                    style="width: 100%; padding: 10px; background: #222; border: 1px solid #333; color: white; border-radius: 4px; box-sizing: border-box;">
+                    <option value="" selected disabled>-- Seleccionar Servicio --</option>
+                    <option value="corte de cabello">corte de cabello - $20.000</option>
+                    <option value="barba">barba - $15.000</option>
+                    <option value="corte + barba">corte + barba - $30.000</option>
+                    <option value="corte infantil">corte infantil - $18.000</option>
+                </select>
+            </div>
+
+
+            <div>
+                <label style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc;">
+                    Duración (minutos):
+                </label>
+                <input type="number" name="duracion" min="1" required placeholder="Ej. 30"
+                    style="width: 100%; padding: 10px; background: #222; border: 1px solid #333; color: white; border-radius: 4px; box-sizing: border-box;">
+            </div>
+
+
+            <!-- Entrada de Fecha con Selector / Calendario -->
+            <div>
+                <label style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc;">Fecha:</label>
+                <input type="date" id="fechaInput" name="fecha" required
+                    style="width: 100%; padding: 10px; background: #222; border: 1px solid #333; color: white; border-radius: 4px; box-sizing: border-box; color-scheme: dark;">
+            </div>
+
+            <!-- Lista Desplegable de Barberos -->
+            <div>
+                <label style="display: block; margin-bottom: 5px; font-size: 0.9rem; color: #ccc;">Barberos
+                    contratados:</label>
+                <select name="barbero" required onchange="validarDisponibilidad(this)"
+                    style="width: 100%; padding: 10px; background: #222; border: 1px solid #333; color: white; border-radius: 4px; box-sizing: border-box;">
+                    <option value="" selected disabled>-- Seleccionar Barbero --</option>
+                    {% for barbero in barberos %}
+                    <option value="{{ barbero.nombre }}" data-disponible="{{ barbero.disponible|yesno:'true,false' }}">
+                        {{ barbero.nombre }} {% if not barbero.disponible %}(No disponible){% endif %}
+                    </option>
+                    {% empty %}
+                    <option value="Juan Pérez" data-disponible="true">Juan Pérez</option>
+                    <option value="Carlos Gómez" data-disponible="true">Carlos Gómez</option>
+                    <option value="Andrés Ramírez" data-disponible="true">Andrés Ramírez</option>
+                    <option value="David Torres" data-disponible="false">David Torres (No disponible)</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="grid-column: 1 / -1; text-align: right; margin-top: 10px;">
+                <button type="submit"
+                    style="background: #ffcc00; color: black; font-weight: bold; border: none; padding: 12px 25px; border-radius: 4px; cursor: pointer; transition: 0.3s; font-size: 1rem;">
+                    Guardar Servicio ✂️
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TABLA DE REGISTROS -->
+    <h2 style="color: #ffcc00; font-size: 1.5rem; margin-bottom: 15px;">Servicios Registrados actualmente</h2>
+    <div style="overflow-x: auto;">
+        <table
+            style="width: 100%; border-collapse: collapse; background: #141414; border-radius: 8px; overflow: hidden; border: 1px solid #222;">
+            <thead>
+                <tr style="background: #222; color: #ffcc00; text-align: left;">
+                    <th style="padding: 12px 15px;">ID</th>
+                    <th style="padding: 12px 15px;">Nombre</th>
+                    <th style="padding: 12px 15px;">Descripción</th>
+                    <th style="padding: 12px 15px;">Fecha</th>
+                    <th style="padding: 12px 15px;">Barbero Asignado</th>
+                    <th style="padding: 12px 15px; text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for servicio in servicios %}
+                <tr style="border-bottom: 1px solid #222; transition: 0.2s;">
+                    <td style="padding: 12px 15px; color: #999;">{{ servicio.idServicio }}</td>
+                    <td style="padding: 12px 15px; font-weight: bold;">{{ servicio.nombre }}</td>
+                    <td style="padding: 12px 15px; color: #ccc;">{{ servicio.descripcion }}</td>
+                    <td style="padding: 12px 15px; color: #ffcc00; font-weight: bold;">{{ servicio.fecha|default:"N/A"
+                        }}</td>
+                    <td style="padding: 12px 15px; color: #ccc;">{{ servicio.barbero|default:"Juan Pérez" }}</td>
+                    <td
+                        style="padding: 12px 15px; display: flex; gap: 10px; justify-content: center; align-items: center;">
+                        <a href="{% url 'editar_servicio' servicio.idServicio %}"
+                            style="background: #17a2b8; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 0.85rem; font-weight: bold;">
+                            Editar
+                        </a>
+                        <form method="POST" action="{% url 'eliminar_servicio' servicio.idServicio %}"
+                            style="margin: 0;">
+                            {% csrf_token %}
+                            <button type="submit" onclick="return confirm('¿Seguro que deseas eliminar este servicio?')"
+                                style="background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: bold;">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="padding: 30px; text-align: center; color: #777; font-style: italic;">
+                        No hay servicios registrados en la base de datos. ¡Agrega el primero arriba!
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<!-- Scripts de interacción -->
+<script>
+    // Alerta de disponibilidad para barberos
+    function validarDisponibilidad(selectElement) {
+        const opcion = selectElement.options[selectElement.selectedIndex];
+        const disponible = opcion.getAttribute('data-disponible');
+
+        if (disponible === 'false') {
+            alert("El barbero seleccionado no está disponible en este momento. Puedes ir al área de barberos para consultar quiénes están disponibles.");
+            selectElement.value = "";
+        }
+    }
+</script>
+{% endblock %}

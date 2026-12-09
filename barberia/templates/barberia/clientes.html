@@ -1,0 +1,124 @@
+
+{% extends 'barberia/base.html' %}
+{% load static %}
+
+{% block title %}
+Crear cuenta - NexCodeBarber
+{% endblock %}
+
+{% block content %}
+
+<div class="register-bg">
+    <div class="register-overlay">
+        <div class="register-card">
+
+            <div class="register-logo">
+                <span class="scissors-icon">✂</span>
+                <h2>NexCodeBarber</h2>
+            </div>
+
+            <h3 class="register-title">Crea tu cuenta</h3>
+            <p class="register-subtitle">Únete a NexCode</p>
+
+            {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="register-form">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Nombre completo"
+                        maxlength="200"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">✉</span>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Correo electrónico"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">📞</span>
+                    <input
+                        type="tel"
+                        name="telefono"
+                        placeholder="Teléfono"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Contraseña (mínimo 8 caracteres)"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input
+                        type="password"
+                        name="confirm_password"
+                        placeholder="Confirmar contraseña"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="terms-container">
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required>
+
+                    <label for="terms">
+                        Acepto los
+                        <a href="#">Términos y Condiciones</a>
+                        y la
+                        <a href="#">Política de Privacidad</a>
+                    </label>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="submit" class="btn-login-submit">
+                        Registrarse 👤
+                    </button>
+
+                    <a href="{% url 'inicio' %}" class="btn-exit">
+                        Salir
+                    </a>
+                </div>
+            </form>
+
+            <div class="social-divider">
+                <span>¿Ya tienes una cuenta?</span>
+            </div>
+
+            <div class="social-buttons">
+                <a href="{% url 'login' %}" class="btn-social">
+                    Iniciar sesión
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
