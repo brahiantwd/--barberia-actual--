@@ -296,10 +296,14 @@ def administrar_servicios(request):
 
         # Precios definidos para cada tipo de servicio
         precios = {
-            'corte de cabello': 20000,
-            'barba': 15000,
-            'corte + barba': 30000,
-            'corte infantil': 18000
+            'Mohitaper': 20000,
+            'Mohicano': 20000,
+            'Mullet': 25000,
+            'Cesar': 20000,
+            'Burst Fade': 20000,
+            'Low/Mid Fade': 25000,
+            'Taper Fade': 20000,
+            'Personalizado': 30000
         }
 
         if not all([
